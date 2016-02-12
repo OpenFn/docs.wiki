@@ -4,7 +4,7 @@ OpenFn allows non-technical users to quickly and easily define "jobs" that move 
 
 This section will cover basic usage of the integration platform.
 
-## Jobs (Visit [Job_Writing](https://github.com/OpenFn/core/blob/master/Job_Writing.md) to see the full documentation.)
+## Jobs (Visit the [Jobs](https://github.com/OpenFn/core/blob/master/Job_Writing.md) page for full documentation.)
 
 A job defines the specific tasks or database actions to be performed on a matching receipt. In most cases, a job is a series of `create` or `upsert` actions that are run after a matching receipt arrives. The actions that can be performed for a given destination system are determined by that system's adaptor. Salesforce's adaptor, for example, has `create`, `upsert`, and `lookup`, actions.
 
