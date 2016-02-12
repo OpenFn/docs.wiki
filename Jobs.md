@@ -11,7 +11,8 @@ WIP.
 - `fields(...)`
 - `field(destination_field_name__c, value)`
 - `lookup(destination_relationship_name__r, external_id__c, value)`
-- `sourceValue(JSON_path)`
+- `dataValue`(JSON_path)`
+- `merge`
 
 ## language-common
 The expressions that (almost) every adaptor uses: `dataValue/1`, `merge/3`, etc...
