@@ -1,10 +1,9 @@
 # Writing Jobs for OpenFn
 
 ## Basics
-WIP.
+Here we'll document how to write job expressions in detail.
 
-
-##### Functions(arguments)
+### Functions(arguments)
 - `each(JSON_path, operation(...))`
 - `create(object__c, fields(...))`
 - `upsert(object__c, external_id__c, fields(...))`
@@ -35,6 +34,22 @@ each(
 ## language-salesforce
 `create/2`, `upsert/3` and `lookup/3`
 
+### sample Salesforce job:
+```js
+upsert("Patient__c", "Patient_Id__c", fields(
+  field("Patient_Id__c", dataValue("form.patient_ID")),
+  lookup("Nurse__r", "Nurse_ID_code__c", dataValue("form.staff_id")),
+  field("Phone_Number__c", dataValue("form.mobile_phone"))
+)),
+each(
+  join("$.data.form.visits[*]", "$.references[0].id", "Id"),
+  create("Visit__c", fields(
+    field("Patient__c", dataValue("Id")),
+    field("Date__c", dataValue("date")),
+    field("Reason__c", dataValue("why_did_they_see_doctor"))
+  ))
+)
+```
 
 ## language-dhis2
 `event/1`, `dataSet/1`
