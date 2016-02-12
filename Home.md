@@ -4,7 +4,7 @@ OpenFn allows non-technical users to quickly and easily define "jobs" that move 
 
 This section will cover basic usage of the integration platform.
 
-## Jobs (Visit the [Jobs](https://github.com/OpenFn/core/blob/master/Job_Writing.md) page for full documentation.)
+## Jobs (Visit the [Jobs](https://github.com/OpenFn/core/wiki/Jobs.md) page for full documentation.)
 
 A job defines the specific tasks or database actions to be performed on a matching receipt. In most cases, a job is a series of `create` or `upsert` actions that are run after a matching receipt arrives. The actions that can be performed for a given destination system are determined by that system's adaptor. Salesforce's adaptor, for example, has `create`, `upsert`, and `lookup`, actions.
 
@@ -19,7 +19,7 @@ Other than the expression tree, JDs have certain attributes that must be set:
 6. "Expression" - See below...
 7. "Autoprocess?" - Receipts matching the trigger criteria will always be queued against this job description, but they will not be submitted to destination systems automatically unless this is set to 'true'.
 
-#### Expressions (see [Job_Writing](https://github.com/OpenFn/core/blob/master/Job_Writing.md) for full documentation)
+#### Expressions (see [Job_Writing](https://github.com/OpenFn/core/wiki/Jobs.md) for full documentation)
 
 The following job expression will take a matching receipt and use data from that receipt to upsert a "Patient__c" record in Salesforce and create multiple new "Patient_Visit__c" (child to patient) records:
 
