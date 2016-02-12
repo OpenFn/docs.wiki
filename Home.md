@@ -1,13 +1,10 @@
-# OpenFn v2 (beta)
-Leading NGOs find & connect technologies to amplify their impact with OpenFn.
-Technology isn't the answer, but it shouldn't be the problem. From household survey data in northern India, to attendance recorded at women's groups in Kenya, we are moving the data that makes impact-first organizations more efficient and effective.
+# OpenFn Documentation
 
-OpenFn allows non-technical users to quickly and easily define "jobs" that move data between essential technologies automatically. It's complex data integration, realized with a point-and-click interface.
+OpenFn allows non-technical users to quickly and easily define "jobs" that move data between essential technologies automatically. It's complex data integration, realized with a simple interface.
 
-## Core Documentation
 This section will cover basic usage of the integration platform.
 
-### Jobs
+## Jobs (Visit [Job_Writing](https://github.com/OpenFn/core/blob/master/Job_Writing.md) to see the full documentation.)
 
 A job defines the specific tasks or database actions to be performed on a matching receipt. In most cases, a job is a series of `create` or `upsert` actions that are run after a matching receipt arrives. The actions that can be performed for a given destination system are determined by that system's adaptor. Salesforce's adaptor, for example, has `create`, `upsert`, and `lookup`, actions.
 
@@ -22,9 +19,7 @@ Other than the expression tree, JDs have certain attributes that must be set:
 6. "Expression" - See below...
 7. "Autoprocess?" - Receipts matching the trigger criteria will always be queued against this job description, but they will not be submitted to destination systems automatically unless this is set to 'true'.
 
-#### Expressions
-
-### Visit [Job_Writing](https://github.com/OpenFn/core/blob/master/Job_Writing.md) to see the full documentation.
+#### Expressions (see [Job_Writing](https://github.com/OpenFn/core/blob/master/Job_Writing.md) for full documentation)
 
 The following job expression will take a matching receipt and use data from that receipt to upsert a "Patient__c" record in Salesforce and create multiple new "Patient_Visit__c" (child to patient) records:
 
