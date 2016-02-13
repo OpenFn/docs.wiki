@@ -108,3 +108,14 @@ patient(
   )
 )
 ```
+
+### Custom Javascript
+You can write anything you want. Like this:
+```js
+      field("target_specie_list__c", function(state) {
+        return Array.apply(
+          null, sourceValue("$.data.target_specie_list")(state)
+        ).join(', ')
+      }),
+```
+It will take an array, and concatenate each item into a string with a ", " separator.
