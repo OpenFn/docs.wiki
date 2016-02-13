@@ -1,9 +1,8 @@
 # OpenFn Documentation
-This section will cover basic usage of the integration platform.
-
-### 1. [[Writing Jobs|Jobs]]
-### 2. [[Troubleshooting|Troubleshooting]]
-### 3. [[Do It Yourself Hosting and Setup|DIY]]
+### 1. [[Connecting Apps|Connecting-Your-Apps]]
+### 2. [[Writing Jobs|Jobs]]
+### 3. [[Troubleshooting|Troubleshooting]]
+### 4. [[Do It Yourself Hosting and Setup|DIY]]
 
 ## Jobs (Visit the [Jobs](https://github.com/OpenFn/core/wiki/Jobs) page for full documentation.)
 
