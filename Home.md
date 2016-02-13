@@ -1,7 +1,4 @@
 # OpenFn Documentation
-
-OpenFn allows non-technical users to quickly and easily define "jobs" that move data between essential technologies automatically. It's complex data integration, realized with a simple interface.
-
 This section will cover basic usage of the integration platform.
 
 ## Jobs (Visit the [Jobs](https://github.com/OpenFn/core/wiki/Jobs) page for full documentation.)
