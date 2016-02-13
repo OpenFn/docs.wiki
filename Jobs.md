@@ -111,6 +111,7 @@ patient(
 
 ### Custom Javascript
 You can write anything you want. Like this:
+#### arrayToString
 ```js
       field("target_specie_list__c", function(state) {
         return Array.apply(
@@ -119,3 +120,15 @@ You can write anything you want. Like this:
       }),
 ```
 It will take an array, and concatenate each item into a string with a ", " separator.
+
+#### concatenation
+```js
+        field("ODK_Key__c", function (state) {
+          return (
+            dataValue("metaId")(state).concat(
+              "(", dataValue("index")(state), ")"
+            )
+          )
+        })
+```
+This will concatenate two values.
