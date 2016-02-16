@@ -51,6 +51,46 @@ each(
 )
 ```
 
+### Create many child records WITHOUT a repeat group in ODK
+```js
+each(
+  "$.data.data[*]",
+  combine(
+    upsert("Outlet__c", "Outlet_Code__c", fields(
+      field("Outlet_Code__c", dataValue("outlet_code")),
+      field("Location__Latitude__s", dataValue("gps:Latitude")),
+      field("Location__Longitude__s", dataValue("gps:Longitude"))
+    )),
+    create("Outlet_Call__c", fields(
+      lookup("Outlet__r", "Outlet_Code__c", "$.data.outlet_code"),
+      field("Trip__c", "a0FN0000008jPue"),
+      field("Cash_Collection_Date__c", dataValue("due_date")),
+      field("Customer_Signature__c", dataValue("customer_sig.url")),
+      field("Invoice_Number__c", dataValue("invoiceno"))
+      // etc.
+    )),
+    create("Line_Item__c", fields(
+      lookup("Outlet_Call__r", "Invoice_Number__c", "$.data.invoiceno"),
+      field("Stock_Balance__c", dataValue("stock_balance_del")),
+      lookup("Product__r", "Unique_Product_Name__c", "$.data.del")
+    )),
+    create("Line_Item__c", fields(
+        lookup("Outlet_Call__r", "Invoice_Number__c", "$.data.invoiceno"),
+        field("Stock_Balance__c", dataValue("stock_balance_str")),
+        lookup("Product__r", "Unique_Product_Name__c", "$.data.str")
+    )),
+    create("Line_Item__c", fields(
+        lookup("Outlet_Call__r", "Invoice_Number__c", "$.data.invoiceno"),
+        field("Stock_Balance__c", dataValue("stock_balance_ban")),
+        lookup("Product__r", "Unique_Product_Name__c", "$.data.ban")
+    )),
+    create("Line_Item__c", fields(
+        // moar mappin' in here!
+    ))
+  )
+)
+```
+
 ## language-dhis2
 `event/1`, `dataSet/1`
 
