@@ -10,8 +10,9 @@ Here we'll document how to write job expressions in detail.
 - `fields(...)`
 - `field(destination_field_name__c, value)`
 - `lookup(destination_relationship_name__r, external_id__c, value)`
-- `dataValue`(JSON_path)`
-- `merge`
+- `dataValue`(JSON_path)` (you don't need `$.data.` anymore)
+- `sourceValue`(JSON_path)` (here you still need `$.data`)
+- `merge(JSON_path, fields(...)`
 
 ## language-common
 The expressions that (almost) every adaptor uses: `dataValue/1`, `merge/3`, etc...
