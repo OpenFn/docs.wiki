@@ -15,15 +15,15 @@ Great question, and don't worry, it happens all the time. Assuming you've alread
 
       C. Ignore the attempt—this source data will never reach your destination system.
 
-Editing data in your destination system can be done through that system's interface. Many tools that act as `sources` (like ODK) do not allow for easy editing and re-submission of data. You can use OpenFn to edit the source data before retrying the attempt:
+Editing data in your destination system can be done through that system's interface. Many tools that act as `sources` (like ODK) do not allow for easy editing and re-submission of data. You can use OpenFn to edit the source data before retrying the attempt. See images below for the current "open receipt editor" and the `form-based editor` proof-of-concept that we hope to release in the next couple of days.
 
 ![open_json_editor](https://raw.githubusercontent.com/wiki/OpenFn/core/images/early_free_editor.png)
 
 ![form_based_editor](https://raw.githubusercontent.com/wiki/OpenFn/core/images/early_form_editor.png)
 
-### Error messages
+
+## Common Error Messages
 The most common error messages with English explanations are:
 + `DUPLICATE_VALUE: duplicate value found: ODK_uuid__c duplicates value on record with id: a0524000005wNw0` - The insert is blocked because you are attempting to create a new record with a unique field with the same value as an existing record.
 + `Required value missing`
 + `ExternalId not found`
-+ `something else`
