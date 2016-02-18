@@ -5,6 +5,7 @@
 Great question, and don't worry, it happens all the time. Assuming you've already taken all possible measures to either pre-load external IDs in your ODK form or use more human-proof IDs (like barcodes and fingerprints) here's the flow of work:
 
 1. Read the email, and inspect the reason for failure:
+![email](https://raw.githubusercontent.com/wiki/OpenFn/core/images/email.png)
 
 2. 99% of failed submissions on OpenFn are due to `value mismatches`. The *collected* `id` in ODK doesn't match the *expected* `id` in Salesforce. You must now chose to either:
 
@@ -15,6 +16,10 @@ Great question, and don't worry, it happens all the time. Assuming you've alread
       C. Ignore the attempt—this source data will never reach your destination system.
 
 Editing data in your destination system can be done through that system's interface. Many tools that act as `sources` (like ODK) do not allow for easy editing and re-submission of data. You can use OpenFn to edit the source data before retrying the attempt:
+
+![open_json_editor](https://raw.githubusercontent.com/wiki/OpenFn/core/images/early_free_editor.png)
+
+![form_based_editor](https://raw.githubusercontent.com/wiki/OpenFn/core/images/early_form_editor.png)
 
 ### Error messages
 The most common error messages with English explanations are:
