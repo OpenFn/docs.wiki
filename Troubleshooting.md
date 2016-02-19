@@ -19,7 +19,7 @@ Editing data in your destination system can be done through that system's interf
 
 ![open_json_editor](https://raw.githubusercontent.com/wiki/OpenFn/core-docs/images/early_free_editor.png)
 
-![form_based_editor](https://raw.githubusercontent.com/wiki/OpenFn/core-docs/images/early_form_editor.png)
+![form_based_editor](https://github.com/OpenFn/core-docs/blob/master/images/new_form_editor.png)
 
 
 ## Common Error Messages
