@@ -95,7 +95,7 @@ each(
 ## language-dhis2
 `event/1`, `dataSet/1`
 
-### Sample DHIS2 job:
+### Sample DHIS2 events API job:
 ```js
 event(
   fields(
@@ -113,6 +113,25 @@ event(
         { "dataElement": "qrur9Dvnyt5", "value": dataValue("properties.prop_a")(state) },
         { "dataElement": "oZg33kd9taw", "value": dataValue("properties.prop_b")(state) },
         { "dataElement": "msodh3rEMJa", "value": dataValue("properties.prop_c")(state) }
+      ]
+    })
+  )
+)
+```
+
+### Sample DHIS2 data value sets API job:
+```js
+dataValueSet(
+  fields(
+    field("dataSet", "pBOMPrpg1QX"),
+    field("orgUnit", "DiszpKrYNg8"),
+    field("period", "201401"),
+    field("completeData", dataValue("date")),
+    field("dataValues", function(state) {
+      return [
+        { "dataElement": "f7n9E0hX8qk", "value": dataValue("prop_a")(state) },
+        { "dataElement": "Ix2HsbDMLea", "value": dataValue("prop_b")(state) },
+        { "dataElement": "eY5ehpbEsB7", "value": dataValue("prop_c")(state) }
       ]
     })
   )
