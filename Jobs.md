@@ -192,3 +192,10 @@ It will take an array, and concatenate each item into a string with a ", " separ
         })
 ```
 This will concatenate two values.
+
+```js
+field("parent__c", function(state) {
+    return state.references[state.references.length-1].id
+  })
+```
+If you ever want to get at the FIRST object you created, or the SECOND, or the Nth, for that matter, a function like this will do the trick. See how instead of taking the id of the "last" thing that was created in Salesforce, you're taking the id of the 1st thing, or 2nd thing if you replace "length-1" with "length-2".
