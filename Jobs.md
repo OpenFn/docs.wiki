@@ -9,7 +9,7 @@ Here we'll document how to write job expressions in detail.
 - `upsert(object__c, external_id__c, fields(...))`
 - `fields(...)`
 - `field(destination_field_name__c, value)`
-- `lookup(destination_relationship_name__r, external_id__c, value)`
+- `relationship(destination_relationship_name__r, external_id__c, sourceData)`
 - `dataValue(JSON_path)` (you don't need `$.data.` anymore)
 - `sourceValue(JSON_path)` (here you still need `$.data.`)
 - `merge(JSON_path, fields(...)`
@@ -33,13 +33,13 @@ each(
 ```
 
 ## language-salesforce
-`create/2`, `upsert/3` and `lookup/3`
+`create/2`, `upsert/3` and `relationship/3`
 
 ### sample Salesforce job:
 ```js
 upsert("Patient__c", "Patient_Id__c", fields(
   field("Patient_Id__c", dataValue("form.patient_ID")),
-  lookup("Nurse__r", "Nurse_ID_code__c", dataValue("form.staff_id")),
+  relationship("Nurse__r", "Nurse_ID_code__c", dataValue("form.staff_id")),
   field("Phone_Number__c", dataValue("form.mobile_phone"))
 )),
 each(
@@ -63,7 +63,7 @@ each(
       field("Location__Longitude__s", dataValue("gps:Longitude"))
     )),
     create("Outlet_Call__c", fields(
-      lookup("Outlet__r", "Outlet_Code__c", "$.data.outlet_code"),
+      relationship("Outlet__r", "Outlet_Code__c", dataValue("outlet_code")),
       field("Trip__c", "a0FN0000008jPue"),
       field("Cash_Collection_Date__c", dataValue("due_date")),
       field("Customer_Signature__c", dataValue("customer_sig.url")),
@@ -71,19 +71,19 @@ each(
       // etc.
     )),
     create("Line_Item__c", fields(
-      lookup("Outlet_Call__r", "Invoice_Number__c", "$.data.invoiceno"),
+      relationship("Outlet_Call__r", "Invoice_Number__c", dataValue("invoiceno")),
       field("Stock_Balance__c", dataValue("stock_balance_del")),
-      lookup("Product__r", "Unique_Product_Name__c", "$.data.del")
+      relationship("Product__r", "Unique_Product_Name__c", dataValue("del"))
     )),
     create("Line_Item__c", fields(
-        lookup("Outlet_Call__r", "Invoice_Number__c", "$.data.invoiceno"),
+        relationship("Outlet_Call__r", "Invoice_Number__c", dataValue("invoiceno")),
         field("Stock_Balance__c", dataValue("stock_balance_str")),
-        lookup("Product__r", "Unique_Product_Name__c", "$.data.str")
+        relationship("Product__r", "Unique_Product_Name__c", dataValue("str"))
     )),
     create("Line_Item__c", fields(
-        lookup("Outlet_Call__r", "Invoice_Number__c", "$.data.invoiceno"),
+        relationship("Outlet_Call__r", "Invoice_Number__c", dataValue("invoiceno")),
         field("Stock_Balance__c", dataValue("stock_balance_ban")),
-        lookup("Product__r", "Unique_Product_Name__c", "$.data.ban")
+        relationship("Product__r", "Unique_Product_Name__c", dataValue("ban"))
     )),
     create("Line_Item__c", fields(
         // moar mappin' in here!
