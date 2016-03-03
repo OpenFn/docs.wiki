@@ -3,17 +3,22 @@ Filters work as big `INCLUDES()` functions. If the json you write in your filter
 
 ## Sample Filters
 
-### Simple Filter, match receipts `WHERE` "formId" = "Robot_Photo_21.04.2015"
+#### Simple Filter, match receipts `WHERE` "formId" = "Robot_Photo_21.04.2015"
 ```json
 {"formId":"Robot_Photo_21.04.2015"}
 ```
 
-### Inside data[] array: Match only receipts `WHERE` "outlet_call" = "TRUE" AND "new_existing" = "Existing" from inside the "data" array
+#### This AND that:
+```json
+{"formId":"Robot_Photo_21.04.2015", "secret_number":8}
+```
+
+#### Inside data[] array: Match only receipts `WHERE` "outlet_call" = "TRUE" AND "new_existing" = "Existing" from inside the "data" array
 ```json
 {"data":[{"outlet_call":"TRUE","new_existing":"Existing"}]}
 ```
 
-### Inside form{} object: Match only receipts WHERE "@xmlns" = "http://openrosa.org/formdesigner/F3783C32-4296-442F-ABF9-xxx" from inside the "form" object:
+#### Inside form{} object: Match only receipts WHERE "@xmlns" = "http://openrosa.org/formdesigner/F3783C32-4296-442F-ABF9-xxx" from inside the "form" object:
 ```json
 {"form":{"@xmlns":"http://openrosa.org/formdesigner/F3783C32-4296-442F-ABF9-xxx"}}
 ```
