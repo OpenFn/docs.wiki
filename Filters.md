@@ -8,12 +8,12 @@ Filters work as big `INCLUDES()` functions. If the json you write in your filter
 {"formId":"Robot_Photo_21.04.2015"}
 ```
 
-### Match only receipts `WHERE` "outlet_call" = "TRUE" AND "new_existing" = "Existing" from inside the "data" array:
+### Inside data[] array: Match only receipts `WHERE` "outlet_call" = "TRUE" AND "new_existing" = "Existing" from inside the "data" array
 ```json
 {"data":[{"outlet_call":"TRUE","new_existing":"Existing"}]}
 ```
 
-### Match only receipts WHERE "@xmlns" = "http://openrosa.org/formdesigner/F3783C32-4296-442F-ABF9-xxx" from inside the "form" object:
+### Inside form{} object: Match only receipts WHERE "@xmlns" = "http://openrosa.org/formdesigner/F3783C32-4296-442F-ABF9-xxx" from inside the "form" object:
 ```json
 {"form":{"@xmlns":"http://openrosa.org/formdesigner/F3783C32-4296-442F-ABF9-xxx"}}
 ```
