@@ -1,6 +1,7 @@
 # OpenFn Documentation
 ### 1. [[Connecting Apps|Connecting-Your-Apps]]
-### 2. [[Writing Jobs|Jobs]]
+### 2. [[Filters|Filters]]
+### 2. [[Jobs|Jobs]]
 ### 3. [[Troubleshooting|Troubleshooting]]
 ### 4. [[Do It Yourself Hosting and Setup|DIY]]
 
