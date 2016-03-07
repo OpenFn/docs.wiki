@@ -37,18 +37,26 @@ each(
 
 ### sample Salesforce job:
 ```js
-upsert("Patient__c", "Patient_Id__c", fields(
-  field("Patient_Id__c", dataValue("form.patient_ID")),
-  relationship("Nurse__r", "Nurse_ID_code__c", dataValue("form.staff_id")),
-  field("Phone_Number__c", dataValue("form.mobile_phone"))
-)),
-each(
-  join("$.data.form.visits[*]", "$.references[0].id", "Id"),
-  create("Visit__c", fields(
-    field("Patient__c", dataValue("Id")),
-    field("Date__c", dataValue("date")),
-    field("Reason__c", dataValue("why_did_they_see_doctor"))
-  ))
+ each(
+    dataPath("data[*]"),
+    combine(
+        create("transaction__c", fields(
+            field("Transaction_Date__c", dataValue("today")),
+            field("Person_Responsible__c", dataValue("person")),
+            field("metainstanceid__c", dataValue("*meta-instance-id*"))
+        )),
+        each(
+            merge(dataPath("line_items[*]"), fields(
+                field("end", dataValue("$.data.time_end")),
+                field("parentId", lastReferenceValue("id"))
+            )),
+            create("line_item__c", fields(
+                field("transaction__c", dataValue("parentId")),
+                field("Barcode__c", dataValue("product_barcode")),
+                field("ODK_Form_Completed__c", dataValue("end"))
+            ))
+        )
+    )
 )
 ```
 
