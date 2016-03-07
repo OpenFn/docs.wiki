@@ -35,7 +35,7 @@ each(
 ## language-salesforce
 `create/2`, `upsert/3` and `relationship/3`
 
-### sample Salesforce job:
+### sample ODK to Salesforce job: create parent `transaction` and multiple child `line items`, bringing `time_end` and `parentId` onto the line items.
 ```js
  each(
     dataPath("data[*]"),
