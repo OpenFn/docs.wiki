@@ -42,7 +42,7 @@ each(
     combine(
         create("transaction__c", fields(
             field("Transaction_Date__c", dataValue("today")),
-            field("Person_Responsible__c", dataValue("person")),
+            relationship("Person_Responsible__r", "Staff_ID_Code__c", dataValue("person_code")),
             field("metainstanceid__c", dataValue("*meta-instance-id*"))
         )),
         each(
