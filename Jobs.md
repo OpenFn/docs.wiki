@@ -1,5 +1,39 @@
 # Writing Jobs for OpenFn
 
+A job defines the specific tasks or database actions to be performed on a matching receipt. In most cases, a job is a series of `create` or `upsert` actions that are run after a matching receipt arrives. The actions that can be performed for a given destination system are determined by that system's adaptor. Salesforce's adaptor, for example, has `create`, `upsert`, and `lookup`, actions.
+
+Other than the expression tree, JDs have certain attributes that must be set:
+
+1. "Inbox" - The inbox that a JD applies to.
+2. "Trigger" - The receipt filter that triggers a JD.
+3. "Destination App" -
+4. "Destination Credential" - The credential that will be used to gain access to a destination system, both for finding destination object and field definitions and for performing the actions specified in the expression tree.
+5. "Source App" -
+5. "Source Credential" - The credential that will be used to fetch form definitions or object descriptions from your source application.
+6. "Expression" - See below...
+7. "Autoprocess?" - Receipts matching the trigger criteria will always be queued against this job description, but they will not be submitted to destination systems automatically unless this is set to 'true'.
+
+#### Expressions (Visit the [Jobs](https://github.com/OpenFn/core/wiki/Jobs) page for full documentation.)
+
+The following job expression will take a matching receipt and use data from that receipt to upsert a "Patient__c" record in Salesforce and create multiple new "Patient_Visit__c" (child to patient) records:
+
+```js
+upsert("Patient__c", "Patient_Id__c", fields(
+  field("Patient_Id__c", dataValue("form.patient_ID")),
+  lookup("Nurse__r", "Nurse_ID_code__c", dataValue("form.staff_id")),
+  field("Phone_Number__c", dataValue("form.mobile_phone"))
+)),
+each(
+  join("$.data.form.visits[*]", "$.references[0].id", "Id"),
+  create("Visit__c", fields(
+    field("Patient__c", dataValue("Id")),
+    field("Date__c", dataValue("date")),
+    field("Reason__c", dataValue("why_did_they_see_doctor"))
+  ))
+)
+```
+
+
 ## Basics
 Here we'll document how to write job expressions in detail.
 
