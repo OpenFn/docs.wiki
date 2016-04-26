@@ -7,5 +7,6 @@
 
 To test to integration, add a submission manually using the `enter data in browser` button. Head back to your history page at OpenFn to view the newly submitted data and write a new `filter` and `job` to map your Kobo data to any destination system on OpenFn.
 
+#### More help
 1. [Filters](#2.-Filters)
 2. [Jobs](#4.-Jobs)
