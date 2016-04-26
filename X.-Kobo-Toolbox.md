@@ -8,5 +8,33 @@
 To test to integration, add a submission manually using the `enter data in browser` button. Head back to your history page at OpenFn to view the newly submitted data and write a new `filter` and `job` to map your Kobo data to any destination system on OpenFn.
 
 #### More help
-1. [Filters](#2.-Filters)
-2. [Jobs](#4.-Jobs)
+1. Help writing [filters](#2.-Filters)
+2. Help writing [jobs](#4.-Jobs)
+3. The shape of the data from Kobo
+
+Here's a sample post from Kobo REST service. Note that questions inside groups are prefixed with `groupname/` rather than sitting inside a group object like ODK:
+```json
+{
+  "meta/instanceID": "uuid:19d72997-8316-4e02-8016-4a8ddf6a2aa4",
+  "group1/name": "twenty",
+  "group1/age": "19",
+  "formhub/uuid": "6f5773a110b046cb97e3d71f6c04e7a6",
+  "first_q": "hello",
+  "final_q": "why not?",
+  "_xform_id_string": "groups",
+  "_uuid": "19d72997-8316-4e02-8016-4a8ddf6a2aa4",
+  "_userform_id": "taylordowns2000_groups",
+  "_tags": [],
+  "_submitted_by": null,
+  "_submission_time": "2016-04-22T06:38:20",
+  "_status": "submitted_via_web",
+  "_notes": [],
+  "_id": 889409,
+  "_geolocation": [
+    null,
+    null
+  ],
+  "_bamboo_dataset_id": "",
+  "_attachments": []
+}
+```
